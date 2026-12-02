@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALQUDWAH Official — Ahlul Qurra' Darullughah Wadda'wah</title>
+    <meta
+      name="description"
+      content="Portal resmi organisasi publik ALQUDWAH (Ahlul Qurra' Darullughah Wadda'wah) — program pendidikan Qur'ani, direktori anggota, pembaruan real-time, dan store."
+    />
+    <meta property="og:title" content="ALQUDWAH Official — Ahlul Qurra' Darullughah Wadda'wah" />
+    <meta
+      property="og:description"
+      content="Ahlul Qurra' Darullughah Wadda'wah. Lembaga pencetak generasi Qur'ani yang berwawasan luas dan berakhlak mulia."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#3c2a2a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3a953" media="(prefers-color-scheme: light)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ALQUDWAH" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" type="image/webp" href="/optimized/logo-sm.webp" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('alqudwah-theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-black dark:bg-[#120f0e] dark:text-[#f5f0eb] antialiased overflow-x-clip relative">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
