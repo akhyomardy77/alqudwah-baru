@@ -129,7 +129,7 @@ export const DonatePage: React.FC = () => {
             className="mt-2.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-500/40 text-xs font-bold text-emerald-800 hover:bg-emerald-50 transition-colors"
           >
             <MessageCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
-            <span className="tabular-nums">WA: {OFFICIAL_DONATION_ACCOUNT.whatsappConfirm}</span>
+            <span className="tabular-nums">WA: {OFFICIAL_DONATION_ACCOUNT.whatsappDisplay}</span>
           </a>
         </div>
 

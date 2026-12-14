@@ -53,7 +53,8 @@ test('OFFICIAL_DONATION_ACCOUNT holds official BRI donation account details', ()
   assert.equal(OFFICIAL_DONATION_ACCOUNT.bank, 'BRI');
   assert.equal(OFFICIAL_DONATION_ACCOUNT.accountNumber, '351101053968536');
   assert.equal(OFFICIAL_DONATION_ACCOUNT.accountName, 'Royhan');
-  assert.equal(OFFICIAL_DONATION_ACCOUNT.whatsappConfirm, '1234567890');
+  assert.equal(OFFICIAL_DONATION_ACCOUNT.whatsappConfirm, '6282228037315');
+  assert.equal(OFFICIAL_DONATION_ACCOUNT.whatsappDisplay, '+62 822-2803-7315');
   assert.match(OFFICIAL_DONATION_ACCOUNT.currentCampaign, /Hauliah KH\. Zaini bin Abdul Ghani/i);
 });
 

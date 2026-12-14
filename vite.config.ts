@@ -26,13 +26,13 @@ export default defineConfig(() => {
           if (base === '/') return html;
           return html
             .replace('href="/apple-touch-icon.png"', `href="${base}apple-touch-icon.png"`)
-            .replace('href="/icon.svg"', `href="${base}icon.svg"`)
+            .replaceAll('href="/logo.png"', `href="${base}logo.png"`)
             .replace('href="/optimized/logo-sm.webp"', `href="${base}optimized/logo-sm.webp"`);
         },
       },
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'push-sw.js'],
+        includeAssets: ['logo.png', 'apple-touch-icon.png', 'push-sw.js'],
         manifest: {
           id: base,
           name: 'ALQUDWAH Official — Ahlul Qurra Darullughah Waddawah',

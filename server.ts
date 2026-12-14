@@ -428,7 +428,7 @@ async function startServer() {
       category: category || OFFICIAL_DONATION_ACCOUNT.currentCampaign,
       amount: Math.round(amount),
       bankAccount: OFFICIAL_DONATION_ACCOUNT,
-      message: `Niat donasi Anda untuk ${category || OFFICIAL_DONATION_ACCOUNT.currentCampaign} telah tercatat. Silakan transfer manual ke Bank ${OFFICIAL_DONATION_ACCOUNT.bank} ${OFFICIAL_DONATION_ACCOUNT.accountNumber} a.n. ${OFFICIAL_DONATION_ACCOUNT.accountName}. Bukti kegiatan akan dicantumkan di website atau WA ${OFFICIAL_DONATION_ACCOUNT.whatsappConfirm}.`,
+      message: `Niat donasi Anda untuk ${category || OFFICIAL_DONATION_ACCOUNT.currentCampaign} telah tercatat. Silakan transfer manual ke Bank ${OFFICIAL_DONATION_ACCOUNT.bank} ${OFFICIAL_DONATION_ACCOUNT.accountNumber} a.n. ${OFFICIAL_DONATION_ACCOUNT.accountName}. Bukti kegiatan akan dicantumkan di website atau WA ${OFFICIAL_DONATION_ACCOUNT.whatsappDisplay}.`,
     });
   });
 
@@ -485,7 +485,7 @@ async function startServer() {
         contents: userMessage,
         config: {
           systemInstruction:
-            `Anda adalah Asisten Virtual resmi website ALQUDWAH (Ahlul Qurra' Darullughah Wadda'wah), organisasi pencetak generasi Qur'ani di Jl. Raya Raci No. 51, Bangil, Pasuruan. Donasi saat ini diperuntukkan bagi ${OFFICIAL_DONATION_ACCOUNT.currentCampaign} melalui rekening resmi Bank ${OFFICIAL_DONATION_ACCOUNT.bank} nomor ${OFFICIAL_DONATION_ACCOUNT.accountNumber} atas nama ${OFFICIAL_DONATION_ACCOUNT.accountName}. Semua hasil kerja dan bukti kegiatan dicantumkan di website atau melalui WhatsApp ${OFFICIAL_DONATION_ACCOUNT.whatsappConfirm}. Jawab pertanyaan pengunjung dalam bahasa Indonesia yang ramah, santun, ringkas (maksimal 3 kalimat), dan informatif mengenai program pendidikan, anggota, donasi, atau kegiatan Alqudwah. Jangan pernah mengarang data pribadi anggota atau nomor rekening selain informasi resmi di atas.`,
+            `Anda adalah Asisten Virtual resmi website ALQUDWAH (Ahlul Qurra' Darullughah Wadda'wah), organisasi pencetak generasi Qur'ani di Jl. Raya Raci No. 51, Bangil, Pasuruan. Donasi saat ini diperuntukkan bagi ${OFFICIAL_DONATION_ACCOUNT.currentCampaign} melalui rekening resmi Bank ${OFFICIAL_DONATION_ACCOUNT.bank} nomor ${OFFICIAL_DONATION_ACCOUNT.accountNumber} atas nama ${OFFICIAL_DONATION_ACCOUNT.accountName}. Semua hasil kerja dan bukti kegiatan dicantumkan di website atau melalui WhatsApp ${OFFICIAL_DONATION_ACCOUNT.whatsappDisplay}. Jawab pertanyaan pengunjung dalam bahasa Indonesia yang ramah, santun, ringkas (maksimal 3 kalimat), dan informatif mengenai program pendidikan, anggota, donasi, atau kegiatan Alqudwah. Jangan pernah mengarang data pribadi anggota atau nomor rekening selain informasi resmi di atas.`,
         },
       });
       res.json({ reply: response.text?.trim() || 'Maaf, saya belum dapat merumuskan jawaban saat ini.' });

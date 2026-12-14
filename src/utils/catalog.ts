@@ -375,7 +375,8 @@ export const OFFICIAL_DONATION_ACCOUNT = {
   bank: 'BRI',
   accountNumber: '351101053968536',
   accountName: 'Royhan',
-  whatsappConfirm: '1234567890',
+  whatsappConfirm: '6282228037315',
+  whatsappDisplay: '+62 822-2803-7315',
   currentCampaign:
     "Acara Hauliah KH. Zaini bin Abdul Ghani dan Pelantikan Kepengurusan Jam'iyyah Alqudwah",
 } as const;
