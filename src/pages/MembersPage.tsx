@@ -36,20 +36,20 @@ export const MembersPage: React.FC = () => {
   return (
     <div className="relative">
       {/* Exact Sticky h-screen Hero matching members.html */}
-      <header className="sticky top-0 h-screen w-full bg-white dark:bg-[#120f0e] flex items-center overflow-hidden -z-0 transition-colors">
+      <header className="sticky top-0 h-screen w-full bg-white flex items-center overflow-hidden -z-0">
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
-          <div className="absolute top-[5%] left-[5%] w-[450px] h-[450px] bg-brand-orange/30 dark:bg-brand-orange/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob" />
-          <div className="absolute top-[20%] left-[25%] w-[400px] h-[400px] bg-brand-tan/40 dark:bg-brand-tan/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-2000" />
-          <div className="absolute bottom-[5%] left-[10%] w-[500px] h-[500px] bg-orange-300/30 dark:bg-orange-400/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-4000" />
+          <div className="absolute top-[5%] left-[5%] w-[450px] h-[450px] bg-brand-orange/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob" />
+          <div className="absolute top-[20%] left-[25%] w-[400px] h-[400px] bg-brand-tan/40 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000" />
+          <div className="absolute bottom-[5%] left-[10%] w-[500px] h-[500px] bg-orange-300/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000" />
         </div>
 
         <div className="absolute right-0 top-0 w-[55vw] h-full overflow-hidden pointer-events-none">
-          <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[130vh] h-[130vh] bg-brand-light dark:bg-[#241b17] rounded-full translate-x-[35%] transition-colors" />
+          <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[130vh] h-[130vh] bg-brand-light rounded-full translate-x-[35%]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-6 w-full grid md:grid-cols-2 gap-10 items-center relative z-10 pt-16">
           <div className="flex flex-col gap-5 z-10 pl-2 lg:pl-8">
-            <div className="inline-flex items-center gap-2 bg-orange-100/80 dark:bg-orange-950/60 text-brand-orange text-[10px] font-extrabold px-3 py-1 rounded-full w-max">
+            <div className="inline-flex items-center gap-2 bg-orange-100/80 text-brand-orange text-[10px] font-extrabold px-3 py-1 rounded-full w-max">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-orange" />
@@ -57,7 +57,7 @@ export const MembersPage: React.FC = () => {
               Update
             </div>
 
-            <h1 className="text-5xl md:text-[54px] font-black text-black dark:text-white leading-[1.1] tracking-tight">
+            <h1 className="text-5xl md:text-[54px] font-black text-black leading-[1.1] tracking-tight">
               Alqudwah
               <br />
               <span className="text-brand-orange">Members</span>
@@ -65,7 +65,7 @@ export const MembersPage: React.FC = () => {
               Telah rilis!
             </h1>
 
-            <p className="text-black dark:text-stone-300 font-normal text-[15px] md:text-base max-w-sm leading-[1.6]">
+            <p className="text-black font-normal text-[15px] md:text-base max-w-sm leading-[1.6]">
               Setiap orang ada zamannya
               <br />
               Setiap zaman ada orangnya
@@ -161,13 +161,13 @@ export const MembersPage: React.FC = () => {
         </section>
 
         {/* White 4-Card Member Directory Grid matching members.html */}
-        <section className="bg-white dark:bg-[#120f0e] py-20 px-6 min-h-[600px] flex items-center justify-center transition-colors">
+        <section className="bg-white py-20 px-6 min-h-[600px] flex items-center justify-center">
           <div className="max-w-6xl mx-auto w-full">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-black text-black dark:text-white tracking-tight mb-2">
+              <h2 className="text-3xl md:text-4xl font-black text-black tracking-tight mb-2">
                 Daftar {selectedRole === 'anggota' ? 'Anggota' : 'Pengurus'} ({selectedYear})
               </h2>
-              <p className="text-gray-500 dark:text-stone-400 text-sm font-medium">
+              <p className="text-gray-500 text-sm font-medium">
                 Profil &amp; data kepengurusan resmi Alqudwah pada tahun {selectedYear}.
               </p>
             </div>
@@ -176,22 +176,22 @@ export const MembersPage: React.FC = () => {
               {members.map((person) => (
                 <div
                   key={person.id}
-                  className="bg-white dark:bg-[#1c1614] rounded-3xl p-6 border border-gray-100 dark:border-stone-800 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center text-center group"
+                  className="bg-white rounded-3xl p-6 border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center text-center group"
                 >
                   <div
-                    className="w-32 h-32 rounded-full overflow-hidden mb-5 border-4 border-orange-100 dark:border-orange-950/60 group-hover:border-brand-orange transition-colors duration-300 shadow-sm flex items-center justify-center text-3xl font-black text-white"
+                    className="w-32 h-32 rounded-full overflow-hidden mb-5 border-4 border-orange-100 group-hover:border-brand-orange transition-colors duration-300 shadow-sm flex items-center justify-center text-3xl font-black text-white"
                     style={{ backgroundColor: person.accentHex }}
                     aria-hidden="true"
                   >
                     {person.initials}
                   </div>
-                  <h3 className="font-extrabold text-black dark:text-white text-lg mb-1">
+                  <h3 className="font-extrabold text-black text-lg mb-1">
                     {person.name}
                   </h3>
-                  <span className="inline-block bg-orange-100/80 dark:bg-orange-950/60 text-brand-orange text-[11px] font-bold px-3 py-1 rounded-full mb-3">
+                  <span className="inline-block bg-orange-100/80 text-brand-orange text-[11px] font-bold px-3 py-1 rounded-full mb-3">
                     {person.role}
                   </span>
-                  <p className="text-gray-500 dark:text-stone-400 text-xs font-medium leading-relaxed">
+                  <p className="text-gray-500 text-xs font-medium leading-relaxed">
                     {person.division}
                   </p>
                 </div>
@@ -210,23 +210,23 @@ export const MembersPage: React.FC = () => {
           onClick={() => setShowExplanationModal(false)}
         >
           <div
-            className="w-full max-w-lg rounded-[2rem] bg-white dark:bg-[#1d1715] p-8 border border-gray-100 dark:border-stone-800 shadow-2xl space-y-4"
+            className="w-full max-w-lg rounded-[2rem] bg-white p-8 border border-gray-100 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
-              <h3 className="text-xl font-black text-black dark:text-white">
+              <h3 className="text-xl font-black text-black">
                 Tentang Direktori Alqudwah Members
               </h3>
               <button
                 type="button"
                 onClick={() => setShowExplanationModal(false)}
                 aria-label="Tutup penjelasan"
-                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-stone-800 text-black dark:text-white"
+                className="p-2 rounded-full hover:bg-gray-100 text-black"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-sm text-gray-700 dark:text-stone-300 leading-relaxed">
+            <p className="text-sm text-gray-700 leading-relaxed">
               Setiap generasi pengurus dan anggota ALQUDWAH tercatat sebagai rekam jejak khidmat
               organisasi. Demi perlindungan privasi dan keamanan data publik, portal hanya
               menampilkan nama, jabatan resmi, dan bidang amanah tanpa nomor kontak atau alamat

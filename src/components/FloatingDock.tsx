@@ -7,11 +7,9 @@ import {
   Download,
   MessageSquare,
   Minus,
-  Moon,
   Plus,
   Send,
   ShoppingBag,
-  Sun,
   Trash2,
   WifiOff,
   X,
@@ -27,8 +25,6 @@ import {
 } from '../utils/catalog';
 
 interface FloatingDockProps {
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
   notifications: RealtimeNotificationItem[];
   unreadCount: number;
   sseConnected: boolean;
@@ -55,8 +51,6 @@ interface ChatMessage {
 }
 
 export const FloatingDock: React.FC<FloatingDockProps> = ({
-  theme,
-  onToggleTheme,
   notifications,
   unreadCount,
   sseConnected,
@@ -168,23 +162,8 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
         </div>
       )}
 
-      {/* Bottom-left Theme, Push Notification, Cart & PWA Install Controls */}
+      {/* Bottom-left Push Notification, Cart & PWA Install Controls */}
       <div className="fixed bottom-6 left-4 sm:left-6 z-50 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-          title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
-          className="h-11 px-3 rounded-full bg-white/95 dark:bg-[#1e1816]/95 border border-[#f3a953]/60 text-black dark:text-white shadow-md backdrop-blur flex items-center gap-2 text-xs font-bold hover:border-[#f3a953] transition-colors"
-        >
-          {theme === 'dark' ? (
-            <Sun className="w-4 h-4 text-[#f3a953]" aria-hidden="true" />
-          ) : (
-            <Moon className="w-4 h-4 text-[#3c2a2a]" aria-hidden="true" />
-          )}
-          <span className="hidden sm:inline">{theme === 'dark' ? 'Terang' : 'Gelap'}</span>
-        </button>
-
         <button
           type="button"
           onClick={() => {
@@ -192,7 +171,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
             if (!notifOpen && unreadCount > 0) onMarkAllRead();
           }}
           aria-label={`Buka pusat notifikasi real-time (${unreadCount} belum dibaca)`}
-          className="relative h-11 px-3 rounded-full bg-white/95 dark:bg-[#1e1816]/95 border border-[#f3a953]/60 text-black dark:text-white shadow-md backdrop-blur flex items-center gap-2 text-xs font-bold hover:border-[#f3a953] transition-colors"
+          className="relative h-11 px-3 rounded-full bg-white/95 border border-[#f3a953]/60 text-black shadow-md backdrop-blur flex items-center gap-2 text-xs font-bold hover:border-[#f3a953] transition-colors"
         >
           {pushSubscribed ? (
             <BellRing className="w-4 h-4 text-[#f3a953]" aria-hidden="true" />
@@ -212,7 +191,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
             type="button"
             onClick={() => setCartOpen(true)}
             aria-label={`Buka keranjang belanja (${cartSummary.totalItems} item)`}
-            className="h-11 px-3 rounded-full bg-[#3c2a2a] dark:bg-[#f3a953] text-white dark:text-[#1c1412] shadow-md flex items-center gap-1.5 text-xs font-bold"
+            className="h-11 px-3 rounded-full bg-[#3c2a2a] text-white shadow-md flex items-center gap-1.5 text-xs font-bold"
           >
             <ShoppingBag className="w-4 h-4" aria-hidden="true" />
             <span>{cartSummary.totalItems}</span>
@@ -223,7 +202,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
           <button
             type="button"
             onClick={install}
-            className="h-11 px-3 rounded-full bg-white/95 dark:bg-[#1e1816]/95 border border-[#f3a953]/60 text-black dark:text-white shadow-md backdrop-blur flex items-center gap-1.5 text-xs font-bold"
+            className="h-11 px-3 rounded-full bg-white/95 border border-[#f3a953]/60 text-black shadow-md backdrop-blur flex items-center gap-1.5 text-xs font-bold"
           >
             <Download className="w-4 h-4 text-[#f3a953]" aria-hidden="true" />
             <span className="hidden sm:inline">Install</span>
@@ -234,7 +213,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
           <button
             type="button"
             onClick={() => setShowIOSGuide(true)}
-            className="h-11 px-3 rounded-full bg-white/95 dark:bg-[#1e1816]/95 border border-[#f3a953]/60 text-black dark:text-white shadow-md backdrop-blur flex items-center gap-1.5 text-xs font-bold"
+            className="h-11 px-3 rounded-full bg-white/95 border border-[#f3a953]/60 text-black shadow-md backdrop-blur flex items-center gap-1.5 text-xs font-bold"
           >
             <Download className="w-4 h-4 text-[#f3a953]" aria-hidden="true" />
             <span className="hidden sm:inline">Install iOS</span>
@@ -258,7 +237,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
         <div
           role="dialog"
           aria-label="Pusat Notifikasi Real-Time"
-          className="fixed bottom-20 left-4 sm:left-6 z-50 w-[min(92vw,370px)] rounded-2xl bg-white dark:bg-[#1b1614] border border-gray-100 dark:border-stone-800 shadow-[0_10px_40px_rgba(0,0,0,0.15)] overflow-hidden"
+          className="fixed bottom-20 left-4 sm:left-6 z-50 w-[min(92vw,370px)] rounded-2xl bg-white border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.15)] overflow-hidden"
         >
           <div className="bg-[#3c2a2a] text-white p-4 flex justify-between items-center">
             <div>
@@ -277,9 +256,9 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
             </button>
           </div>
 
-          <div className="p-4 border-b border-gray-100 dark:border-stone-800 bg-[#fcfaf7] dark:bg-[#14100f] space-y-2">
+          <div className="p-4 border-b border-gray-100 bg-[#fcfaf7] space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold text-black dark:text-stone-200">
+              <span className="text-xs font-bold text-black">
                 Push Notifikasi Perangkat
               </span>
               {pushSubscribed ? (
@@ -287,7 +266,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                   type="button"
                   disabled={subscribing}
                   onClick={onUnsubscribePush}
-                  className="px-3 py-1.5 rounded-full border border-gray-300 dark:border-stone-700 text-[11px] font-bold text-black dark:text-white"
+                  className="px-3 py-1.5 rounded-full border border-gray-300 text-[11px] font-bold text-black"
                 >
                   Nonaktifkan
                 </button>
@@ -303,13 +282,13 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
               )}
             </div>
             {pushStatusText && (
-              <p className="text-[11px] text-gray-600 dark:text-stone-400">{pushStatusText}</p>
+              <p className="text-[11px] text-gray-600">{pushStatusText}</p>
             )}
           </div>
 
-          <div className="max-h-72 overflow-y-auto divide-y divide-gray-100 dark:divide-stone-800">
+          <div className="max-h-72 overflow-y-auto divide-y divide-gray-100">
             {notifications.length === 0 ? (
-              <div className="p-6 text-center text-xs text-gray-500 dark:text-stone-400">
+              <div className="p-6 text-center text-xs text-gray-500">
                 Belum ada notifikasi baru di sesi ini. Pembaruan dari pengurus akan muncul seketika di sini.
               </div>
             ) : (
@@ -321,13 +300,13 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                     setNotifOpen(false);
                     onNavigate('/update');
                   }}
-                  className="w-full text-left p-4 hover:bg-gray-50 dark:hover:bg-stone-900/50 transition-colors space-y-1"
+                  className="w-full text-left p-4 hover:bg-gray-50 transition-colors space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-[#f3a953]">{item.title}</span>
                     <CheckCheck className="w-3.5 h-3.5 text-gray-400 shrink-0" aria-hidden="true" />
                   </div>
-                  <p className="text-xs text-gray-600 dark:text-stone-300 line-clamp-2">{item.body}</p>
+                  <p className="text-xs text-gray-600 line-clamp-2">{item.body}</p>
                 </button>
               ))
             )}
@@ -342,7 +321,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
           aria-label="Keranjang Belanja Alqudwah Store"
           className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
         >
-          <div className="w-full max-w-md bg-white dark:bg-[#191513] h-full flex flex-col border-l border-gray-200 dark:border-stone-800 shadow-2xl">
+          <div className="w-full max-w-md bg-white h-full flex flex-col border-l border-gray-200 shadow-2xl">
             <div className="p-5 bg-[#3c2a2a] text-white flex items-center justify-between">
               <h3 className="text-base font-bold">Keranjang ({cartSummary.totalItems})</h3>
               <button
@@ -360,11 +339,11 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
 
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {checkoutDone ? (
-                <div className="p-5 rounded-2xl bg-orange-50 dark:bg-orange-950/30 border border-[#f3a953]/40 space-y-2">
-                  <p className="text-sm font-bold text-black dark:text-white">
+                <div className="p-5 rounded-2xl bg-orange-50 border border-[#f3a953]/40 space-y-2">
+                  <p className="text-sm font-bold text-black">
                     Pesanan Berhasil Dicatat
                   </p>
-                  <p className="text-xs text-gray-600 dark:text-stone-300 leading-relaxed">
+                  <p className="text-xs text-gray-600 leading-relaxed">
                     Silakan lanjutkan konfirmasi pengiriman melalui kontak resmi Alqudwah Store.
                   </p>
                 </div>
@@ -377,7 +356,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                   return (
                     <div
                       key={`${item.productId}-${item.size}`}
-                      className="flex gap-3 p-3 rounded-2xl border border-gray-100 dark:border-stone-800 bg-[#f6f7f9] dark:bg-[#211b18]"
+                      className="flex gap-3 p-3 rounded-2xl border border-gray-100 bg-[#f6f7f9]"
                     >
                       <img
                         src={prod.imageWebp}
@@ -385,10 +364,10 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                         className="w-16 h-16 rounded-xl object-cover shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-bold text-black dark:text-white line-clamp-1">
+                        <p className="text-xs font-bold text-black line-clamp-1">
                           {prod.name}
                         </p>
-                        <p className="text-[11px] text-gray-500 dark:text-stone-400">
+                        <p className="text-[11px] text-gray-500">
                           Ukuran {item.size} · {formatRupiah(prod.price)}
                         </p>
                         <div className="flex items-center gap-2 mt-2">
@@ -396,7 +375,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                             type="button"
                             onClick={() => onUpdateCartQty(item.productId, item.size, -1)}
                             aria-label={`Kurangi ${prod.name}`}
-                            className="w-7 h-7 rounded-full border border-gray-300 dark:border-stone-700 flex items-center justify-center"
+                            className="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
@@ -405,7 +384,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                             type="button"
                             onClick={() => onUpdateCartQty(item.productId, item.size, 1)}
                             aria-label={`Tambah ${prod.name}`}
-                            className="w-7 h-7 rounded-full border border-gray-300 dark:border-stone-700 flex items-center justify-center"
+                            className="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -418,9 +397,9 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
             </div>
 
             {cart.length > 0 && !checkoutDone && (
-              <div className="p-5 border-t border-gray-100 dark:border-stone-800 space-y-3">
+              <div className="p-5 border-t border-gray-100 space-y-3">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-gray-600 dark:text-stone-300">Total</span>
+                  <span className="font-medium text-gray-600">Total</span>
                   <span className="font-black text-[#f3a953]">{formatRupiah(cartSummary.totalPrice)}</span>
                 </div>
                 <div className="flex gap-2">
@@ -428,7 +407,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                     type="button"
                     onClick={onClearCart}
                     aria-label="Kosongkan keranjang"
-                    className="px-3.5 py-2.5 rounded-full border border-gray-300 dark:border-stone-700 text-gray-600 dark:text-stone-300"
+                    className="px-3.5 py-2.5 rounded-full border border-gray-300 text-gray-600"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -454,7 +433,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
         <div
           role="dialog"
           aria-label="Asisten Virtual ALQUDWAH"
-          className="fixed bottom-24 right-6 z-50 w-[90vw] md:w-96 max-w-sm bg-white dark:bg-[#1b1614] rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-gray-100 dark:border-stone-800 flex flex-col overflow-hidden"
+          className="fixed bottom-24 right-6 z-50 w-[90vw] md:w-96 max-w-sm bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-gray-100 flex flex-col overflow-hidden"
         >
           <div className="bg-[#3c2a2a] text-white p-4 flex justify-between items-center shadow-md z-10">
             <div className="flex items-center gap-3">
@@ -478,7 +457,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
 
           <div
             ref={chatListRef}
-            className="flex-1 p-4 h-[350px] overflow-y-auto bg-gray-50 dark:bg-[#120f0e] flex flex-col gap-3 scroll-smooth"
+            className="flex-1 p-4 h-[350px] overflow-y-auto bg-gray-50 flex flex-col gap-3 scroll-smooth"
           >
             {messages.map((msg) => (
               <div
@@ -487,15 +466,15 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                   msg.sender === 'user'
                     ? 'bg-[#f3a953] text-white rounded-tr-sm self-end'
                     : msg.sender === 'error'
-                    ? 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 border border-red-100 dark:border-red-900 self-center text-center w-full text-[11px]'
-                    : 'bg-white dark:bg-[#1f1a18] text-black dark:text-stone-100 border border-gray-100 dark:border-stone-800 rounded-tl-sm self-start'
+                    ? 'bg-red-50 text-red-600 border border-red-100 self-center text-center w-full text-[11px]'
+                    : 'bg-white text-black border border-gray-100 rounded-tl-sm self-start'
                 }`}
               >
                 {msg.text}
               </div>
             ))}
             {chatLoading && (
-              <div className="bg-white dark:bg-[#1f1a18] p-3 rounded-2xl rounded-tl-sm shadow-sm border border-gray-100 dark:border-stone-800 w-max self-start text-xs text-gray-500">
+              <div className="bg-white p-3 rounded-2xl rounded-tl-sm shadow-sm border border-gray-100 w-max self-start text-xs text-gray-500">
                 Mengetik...
               </div>
             )}
@@ -503,7 +482,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
 
           <form
             onSubmit={sendChatMessage}
-            className="p-3 bg-white dark:bg-[#1b1614] border-t border-gray-100 dark:border-stone-800 flex gap-2 items-center"
+            className="p-3 bg-white border-t border-gray-100 flex gap-2 items-center"
           >
             <input
               type="text"
@@ -512,7 +491,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
               placeholder="Ketik pertanyaan Anda..."
               aria-label="Ketik pertanyaan untuk Asisten Alqudwah"
               maxLength={400}
-              className="flex-1 bg-gray-50 dark:bg-[#120f0e] border border-gray-200 dark:border-stone-700 rounded-full px-4 py-2.5 text-[13px] focus:outline-none focus:border-[#f3a953] transition-colors text-black dark:text-white"
+              className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-4 py-2.5 text-[13px] focus:outline-none focus:border-[#f3a953] transition-colors text-black"
             />
             <button
               type="submit"
@@ -528,11 +507,11 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
 
       {showIOSGuide && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-sm rounded-3xl bg-white dark:bg-[#1b1614] p-6 shadow-xl border border-gray-100 dark:border-stone-800">
-            <h3 className="text-base font-bold text-black dark:text-white">
+          <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-xl border border-gray-100">
+            <h3 className="text-base font-bold text-black">
               Install di iPhone / iPad
             </h3>
-            <p className="mt-2 text-xs text-gray-600 dark:text-stone-300 leading-relaxed">
+            <p className="mt-2 text-xs text-gray-600 leading-relaxed">
               1. Ketuk tombol <strong>Share</strong> di Safari.
               <br />
               2. Pilih <strong>Add to Home Screen</strong>.

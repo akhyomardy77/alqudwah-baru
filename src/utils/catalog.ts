@@ -370,3 +370,14 @@ export function calculateCartSummary(
 export function formatRupiah(amount: number): string {
   return `Rp ${amount.toLocaleString('id-ID')}`;
 }
+
+export const OFFICIAL_DONATION_ACCOUNT = {
+  bank: 'BRI',
+  accountNumber: '351101053968536',
+  accountName: 'Royhan',
+  whatsappConfirm: '1234567890',
+  currentCampaign:
+    "Acara Hauliah KH. Zaini bin Abdul Ghani dan Pelantikan Kepengurusan Jam'iyyah Alqudwah",
+} as const;
+
+

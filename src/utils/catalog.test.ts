@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   PROGRAMS_DATA,
   STORE_PRODUCTS,
+  OFFICIAL_DONATION_ACCOUNT,
   filterProgramsByCategory,
   getMembersForYearAndRole,
   addToCartItems,
@@ -47,3 +48,13 @@ test('cart helpers add, update quantity, remove on zero, and compute totals accu
 test('formatRupiah formats Indonesian currency cleanly', () => {
   assert.equal(formatRupiah(95000), 'Rp 95.000');
 });
+
+test('OFFICIAL_DONATION_ACCOUNT holds official BRI donation account details', () => {
+  assert.equal(OFFICIAL_DONATION_ACCOUNT.bank, 'BRI');
+  assert.equal(OFFICIAL_DONATION_ACCOUNT.accountNumber, '351101053968536');
+  assert.equal(OFFICIAL_DONATION_ACCOUNT.accountName, 'Royhan');
+  assert.equal(OFFICIAL_DONATION_ACCOUNT.whatsappConfirm, '1234567890');
+  assert.match(OFFICIAL_DONATION_ACCOUNT.currentCampaign, /Hauliah KH\. Zaini bin Abdul Ghani/i);
+});
+
+

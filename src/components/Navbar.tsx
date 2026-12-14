@@ -14,8 +14,6 @@ interface NavbarProps {
   currentRoute: AppRoute;
   onNavigate: (route: AppRoute) => void;
   onPrefetch: (route: AppRoute) => void;
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
   unreadNotifications: number;
   onOpenNotifications: () => void;
 }
@@ -24,8 +22,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentRoute,
   onNavigate,
   onPrefetch,
-  theme,
-  onToggleTheme,
   unreadNotifications,
   onOpenNotifications,
 }) => {
@@ -42,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       aria-label="Navigasi utama"
       className="fixed top-6 left-0 right-0 z-50 px-4 max-w-7xl mx-auto"
     >
-      <div className="bg-white/95 dark:bg-[#1a1513]/95 backdrop-blur-md border border-[#f3a953] rounded-full px-5 sm:px-6 py-2.5 flex justify-between items-center shadow-sm">
+      <div className="bg-white/95 backdrop-blur-md border border-[#f3a953] rounded-full px-5 sm:px-6 py-2.5 flex justify-between items-center shadow-sm">
         {/* Logo & Title */}
         <a
           href="/"
@@ -50,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           onMouseEnter={() => onPrefetch('/')}
           className="flex items-center gap-3 shrink-0"
         >
-          <div className="w-8 h-8 rounded-full border border-[#f3a953] flex items-center justify-center overflow-hidden bg-white dark:bg-[#241b17]">
+          <div className="w-8 h-8 rounded-full border border-[#f3a953] flex items-center justify-center overflow-hidden bg-white">
             <img
               src="/optimized/logo-sm.webp"
               alt="Logo ALQUDWAH"
@@ -62,17 +58,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             />
           </div>
           <div className="flex flex-col leading-none justify-center">
-            <span className="font-bold text-black dark:text-white text-base sm:text-lg tracking-tight">
+            <span className="font-bold text-black text-base sm:text-lg tracking-tight">
               ALQUDWAH
             </span>
-            <span className="text-[0.60rem] text-black dark:text-stone-300 font-medium mt-0.5 hidden sm:block">
+            <span className="text-[0.60rem] text-black font-medium mt-0.5 hidden sm:block">
               Ahlul Qurra&apos; Darullughah Wadda&apos;wah
             </span>
           </div>
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-5 text-[13px] font-semibold text-black dark:text-stone-200">
+        <div className="hidden lg:flex items-center gap-5 text-[13px] font-semibold text-black">
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
@@ -134,37 +130,53 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               Tentang Kami
             </button>
-            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-28 bg-white dark:bg-[#1e1816] rounded-md shadow-[0_5px_15px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-stone-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-28 bg-white rounded-md shadow-[0_5px_15px_rgba(0,0,0,0.08)] border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
               <div className="p-1 flex flex-col text-center">
                 <a
                   href="/tentang"
                   onClick={(e) => handleLinkClick(e, '/tentang')}
-                  className="text-[11px] font-medium px-2 py-1.5 hover:bg-gray-50 dark:hover:bg-stone-800 rounded transition-colors text-black dark:text-stone-200"
+                  className="text-[11px] font-semibold px-2 py-1.5 hover:bg-gray-50 rounded transition-colors text-black"
                 >
-                  Sejarah
+                  Alqudwah
                 </a>
                 <a
                   href="/anggota"
                   onClick={(e) => handleLinkClick(e, '/anggota')}
                   onMouseEnter={() => onPrefetch('/anggota')}
-                  className="text-[11px] font-medium px-2 py-1.5 hover:bg-gray-50 dark:hover:bg-stone-800 rounded transition-colors text-black dark:text-stone-200"
+                  className="text-[11px] font-semibold px-2 py-1.5 hover:bg-gray-50 rounded transition-colors text-black"
                 >
                   Anggota
                 </a>
                 <a
-                  href="/tentang"
-                  onClick={(e) => handleLinkClick(e, '/tentang')}
-                  className="text-[11px] font-medium px-2 py-1.5 hover:bg-gray-50 dark:hover:bg-stone-800 rounded transition-colors text-black dark:text-stone-200"
+                  href="/tentang#website-alqudwah"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileOpen(false);
+                    onNavigate('/tentang');
+                    setTimeout(() => {
+                      document
+                        .getElementById('website-alqudwah')
+                        ?.scrollIntoView({ behavior: 'smooth' });
+                    }, 120);
+                  }}
+                  className="text-[11px] font-semibold px-2 py-1.5 hover:bg-gray-50 rounded transition-colors text-black"
                 >
-                  Visi Misi
+                  Website
                 </a>
               </div>
             </div>
           </div>
 
           <a
-            href="/tentang"
-            onClick={(e) => handleLinkClick(e, '/tentang')}
+            href="/tentang#hubungi-kami"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileOpen(false);
+              onNavigate('/tentang');
+              setTimeout(() => {
+                document.getElementById('hubungi-kami')?.scrollIntoView({ behavior: 'smooth' });
+              }, 120);
+            }}
             onMouseEnter={() => onPrefetch('/tentang')}
             className="hover:text-[#f3a953] transition-colors whitespace-nowrap"
           >
@@ -199,7 +211,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-200 dark:border-stone-700 text-black dark:text-white hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-200 text-black hover:bg-stone-100 transition-colors"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -208,7 +220,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Dropdown Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden mt-2 bg-white dark:bg-[#1a1513] border border-[#f3a953]/60 rounded-3xl p-4 shadow-xl space-y-3">
+        <div className="lg:hidden mt-2 bg-white border border-[#f3a953]/60 rounded-3xl p-4 shadow-xl space-y-3">
           <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
             {(
               [
@@ -226,29 +238,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={(e) => handleLinkClick(e, item.route)}
                 className={`px-3 py-2.5 rounded-xl transition-colors ${
                   currentRoute === item.route
-                    ? 'bg-[#fbeed9] dark:bg-[#2a201b] text-[#f3a953]'
-                    : 'text-black dark:text-stone-200 hover:bg-gray-50 dark:hover:bg-stone-800'
+                    ? 'bg-[#fbeed9] text-[#f3a953]'
+                    : 'text-black hover:bg-gray-50'
                 }`}
               >
                 {item.label}
               </a>
             ))}
           </div>
-          <div className="pt-2 border-t border-gray-100 dark:border-stone-800 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="flex-1 py-2 px-3 rounded-full border border-gray-200 dark:border-stone-700 text-xs font-bold text-black dark:text-white"
-            >
-              {theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
-            </button>
+          <div className="pt-2 border-t border-gray-100 flex items-center gap-2">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenNotifications();
               }}
-              className="flex-1 py-2 px-3 rounded-full border border-gray-200 dark:border-stone-700 text-xs font-bold text-black dark:text-white"
+              className="w-full py-2 px-3 rounded-full border border-gray-200 text-xs font-bold text-black"
             >
               Notifikasi {unreadNotifications > 0 ? `(${unreadNotifications})` : ''}
             </button>

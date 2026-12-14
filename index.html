@@ -15,8 +15,7 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#3c2a2a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f3a953" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f3a953" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -30,22 +29,8 @@
       rel="stylesheet"
     />
     <link rel="preload" as="image" type="image/webp" href="/optimized/logo-sm.webp" />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('alqudwah-theme');
-          var prefersDark =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
   </head>
-  <body class="bg-white text-black dark:bg-[#120f0e] dark:text-[#f5f0eb] antialiased overflow-x-clip relative">
+  <body class="bg-white text-black antialiased overflow-x-clip relative">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

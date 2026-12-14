@@ -5,7 +5,6 @@ import { Navbar, type AppRoute } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingDock } from './components/FloatingDock';
 import { HomePage } from './pages/HomePage';
-import { useTheme } from './hooks/useTheme';
 import { useRealtimeNotifications } from './hooks/useRealtimeNotifications';
 import {
   INITIAL_UPDATES,
@@ -66,8 +65,6 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [liveToast, setLiveToast] = useState<UpdateItem | null>(null);
-
-  const { theme, toggleTheme } = useTheme();
 
   const navigate = useCallback((nextRoute: AppRoute) => {
     setRoute(nextRoute);
@@ -162,13 +159,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#fcfaf7] dark:bg-[#120f0e] text-[#1c1917] dark:text-[#f5f0eb]">
+      <div className="min-h-screen flex flex-col bg-[#fcfaf7] text-[#1c1917]">
         <Navbar
           currentRoute={route}
           onNavigate={navigate}
           onPrefetch={prefetchRoute}
-          theme={theme}
-          onToggleTheme={toggleTheme}
           unreadNotifications={unreadCount}
           onOpenNotifications={() => {
             setNotifOpen(true);
@@ -185,14 +180,14 @@ export default function App() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.18 }}
               role="status"
-              className="fixed bottom-20 left-4 right-4 sm:left-auto sm:bottom-auto sm:top-20 sm:right-4 z-50 sm:w-[360px] rounded-2xl bg-white dark:bg-[#1e1816] border border-[#f3a953] shadow-xl p-4 flex items-start gap-3"
+              className="fixed bottom-20 left-4 right-4 sm:left-auto sm:bottom-auto sm:top-20 sm:right-4 z-50 sm:w-[360px] rounded-2xl bg-white border border-[#f3a953] shadow-xl p-4 flex items-start gap-3"
             >
-              <BellRing className="w-5 h-5 text-[#b45309] dark:text-[#f3a953] shrink-0 mt-0.5" aria-hidden="true" />
+              <BellRing className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" aria-hidden="true" />
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold text-[#9a3412] dark:text-[#f3a953]">
+                <p className="text-[11px] font-bold text-[#9a3412]">
                   Pembaruan Baru · {liveToast.category}
                 </p>
-                <p className="text-xs font-bold text-[#1c1917] dark:text-[#f5f0eb] truncate">
+                <p className="text-xs font-bold text-[#1c1917] truncate">
                   {liveToast.title}
                 </p>
                 <button
@@ -201,7 +196,7 @@ export default function App() {
                     setLiveToast(null);
                     navigate('/update');
                   }}
-                  className="mt-1.5 text-[11px] font-bold text-[#b45309] dark:text-[#f3a953] hover:underline"
+                  className="mt-1.5 text-[11px] font-bold text-[#b45309] hover:underline"
                 >
                   Lihat Detail Update
                 </button>
@@ -210,7 +205,7 @@ export default function App() {
                 type="button"
                 onClick={() => setLiveToast(null)}
                 aria-label="Tutup notifikasi"
-                className="p-1 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"
+                className="p-1 text-stone-400 hover:text-stone-700"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -241,11 +236,11 @@ export default function App() {
                 <Suspense
                   fallback={
                     <div className="max-w-6xl mx-auto py-20 px-6 space-y-6" aria-busy="true">
-                      <div className="h-10 w-64 rounded-xl bg-stone-200 dark:bg-stone-800 animate-pulse" />
+                      <div className="h-10 w-64 rounded-xl bg-stone-200 animate-pulse" />
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div className="h-52 rounded-2xl bg-stone-200 dark:bg-stone-800 animate-pulse" />
-                        <div className="h-52 rounded-2xl bg-stone-200 dark:bg-stone-800 animate-pulse" />
-                        <div className="h-52 rounded-2xl bg-stone-200 dark:bg-stone-800 animate-pulse" />
+                        <div className="h-52 rounded-2xl bg-stone-200 animate-pulse" />
+                        <div className="h-52 rounded-2xl bg-stone-200 animate-pulse" />
+                        <div className="h-52 rounded-2xl bg-stone-200 animate-pulse" />
                       </div>
                     </div>
                   }
@@ -279,8 +274,6 @@ export default function App() {
         <Footer onNavigate={navigate} />
 
         <FloatingDock
-          theme={theme}
-          onToggleTheme={toggleTheme}
           notifications={notifications}
           unreadCount={unreadCount}
           sseConnected={sseConnected}

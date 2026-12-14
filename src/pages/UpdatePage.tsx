@@ -116,20 +116,20 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
   return (
     <div className="relative">
       {/* Exact Sticky h-screen Hero matching update.html */}
-      <header className="sticky top-0 h-screen w-full bg-white dark:bg-[#120f0e] flex items-center overflow-hidden -z-0 transition-colors">
+      <header className="sticky top-0 h-screen w-full bg-white flex items-center overflow-hidden -z-0">
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
-          <div className="absolute top-[5%] left-[5%] w-[450px] h-[450px] bg-brand-orange/30 dark:bg-brand-orange/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob" />
-          <div className="absolute top-[20%] left-[25%] w-[400px] h-[400px] bg-brand-tan/40 dark:bg-brand-tan/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-2000" />
-          <div className="absolute bottom-[5%] left-[10%] w-[500px] h-[500px] bg-orange-300/30 dark:bg-orange-400/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-4000" />
+          <div className="absolute top-[5%] left-[5%] w-[450px] h-[450px] bg-brand-orange/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob" />
+          <div className="absolute top-[20%] left-[25%] w-[400px] h-[400px] bg-brand-tan/40 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000" />
+          <div className="absolute bottom-[5%] left-[10%] w-[500px] h-[500px] bg-orange-300/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000" />
         </div>
 
         <div className="absolute right-0 top-0 w-[55vw] h-full overflow-hidden pointer-events-none">
-          <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[130vh] h-[130vh] bg-brand-light dark:bg-[#241b17] rounded-full translate-x-[35%] transition-colors" />
+          <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[130vh] h-[130vh] bg-brand-light rounded-full translate-x-[35%]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-6 w-full grid md:grid-cols-2 gap-10 items-center relative z-10 pt-16">
           <div className="flex flex-col gap-5 z-10 pl-2 lg:pl-8">
-            <div className="inline-flex items-center gap-2 bg-orange-100/80 dark:bg-orange-950/60 text-brand-orange text-[10px] font-extrabold px-3 py-1 rounded-full w-max">
+            <div className="inline-flex items-center gap-2 bg-orange-100/80 text-brand-orange text-[10px] font-extrabold px-3 py-1 rounded-full w-max">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-orange" />
@@ -137,11 +137,11 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
               Update
             </div>
 
-            <h1 className="text-5xl md:text-[54px] font-black text-black dark:text-white leading-[1.1] tracking-tight">
+            <h1 className="text-5xl md:text-[54px] font-black text-black leading-[1.1] tracking-tight">
               Update History.
             </h1>
 
-            <p className="text-black dark:text-stone-300 font-normal text-[15px] md:text-base max-w-sm leading-[1.6]">
+            <p className="text-black font-normal text-[15px] md:text-base max-w-sm leading-[1.6]">
               Pencapaian sudah menjelaskan betapa berat beban yang berhasil ditempuh.
             </p>
           </div>
@@ -190,12 +190,12 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
 
         {/* Discreet Admin Real-Time Push Broadcast Panel (when toggled) */}
         {showAdminDrawer && (
-          <section className="bg-[#f6f7f9] dark:bg-[#1a1513] border-b border-brand-orange/40 py-10 px-6">
-            <div className="max-w-2xl mx-auto bg-white dark:bg-[#221c19] rounded-3xl p-7 shadow-lg border border-gray-100 dark:border-stone-800 space-y-5">
+          <section className="bg-[#f6f7f9] border-b border-brand-orange/40 py-10 px-6">
+            <div className="max-w-2xl mx-auto bg-white rounded-3xl p-7 shadow-lg border border-gray-100 space-y-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Lock className="w-4 h-4 text-brand-orange" aria-hidden="true" />
-                  <h3 className="text-base font-black text-black dark:text-white">
+                  <h3 className="text-base font-black text-black">
                     Panel Siaran Real-Time Pengurus
                   </h3>
                 </div>
@@ -203,7 +203,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                   type="button"
                   onClick={() => setShowAdminDrawer(false)}
                   aria-label="Tutup panel pengurus"
-                  className="text-gray-500 hover:text-black dark:hover:text-white"
+                  className="text-gray-500 hover:text-black"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -211,7 +211,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
 
               {!adminToken ? (
                 <form onSubmit={handleAdminAuth} className="space-y-4">
-                  <p className="text-xs text-gray-600 dark:text-stone-300 leading-relaxed">
+                  <p className="text-xs text-gray-600 leading-relaxed">
                     {hasPasswordConfigured
                       ? 'Masukkan kata sandi pengurus untuk menyiarkan pembaruan ke seluruh pengguna.'
                       : 'Kata sandi pengurus belum diatur. Tetapkan kata sandi baru (minimal 8 karakter).'}
@@ -223,10 +223,10 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Kata sandi pengurus"
-                    className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#14100f] border border-gray-200 dark:border-stone-700 text-sm text-black dark:text-white"
+                    className="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm text-black"
                   />
                   {authError && (
-                    <p className="text-xs font-semibold text-red-600 dark:text-red-400">
+                    <p className="text-xs font-semibold text-red-600">
                       {authError}
                     </p>
                   )}
@@ -246,7 +246,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                 <form onSubmit={handlePublish} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2">
-                      <label className="block text-[11px] font-bold text-gray-600 dark:text-stone-300 mb-1">
+                      <label className="block text-[11px] font-bold text-gray-600 mb-1">
                         Judul Pembaruan
                       </label>
                       <input
@@ -257,17 +257,17 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                         placeholder="Contoh: Jadwal Karantina Tahfidz 2026"
-                        className="w-full px-3.5 py-2 rounded-xl bg-gray-50 dark:bg-[#14100f] border border-gray-200 dark:border-stone-700 text-sm text-black dark:text-white"
+                        className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-black"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-gray-600 dark:text-stone-300 mb-1">
+                      <label className="block text-[11px] font-bold text-gray-600 mb-1">
                         Kategori
                       </label>
                       <select
                         value={category}
                         onChange={(e) => setCategory(e.target.value as UpdateItem['category'])}
-                        className="w-full px-3.5 py-2 rounded-xl bg-gray-50 dark:bg-[#14100f] border border-gray-200 dark:border-stone-700 text-sm text-black dark:text-white"
+                        className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-black"
                       >
                         <option value="Pengumuman">Pengumuman</option>
                         <option value="Kegiatan">Kegiatan</option>
@@ -277,7 +277,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-600 dark:text-stone-300 mb-1">
+                    <label className="block text-[11px] font-bold text-gray-600 mb-1">
                       Ringkasan Singkat
                     </label>
                     <input
@@ -288,11 +288,11 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                       value={summary}
                       onChange={(e) => setSummary(e.target.value)}
                       placeholder="Ringkasan yang tampil di halaman & notifikasi"
-                      className="w-full px-3.5 py-2 rounded-xl bg-gray-50 dark:bg-[#14100f] border border-gray-200 dark:border-stone-700 text-sm text-black dark:text-white"
+                      className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-black"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-600 dark:text-stone-300 mb-1">
+                    <label className="block text-[11px] font-bold text-gray-600 mb-1">
                       Detail Lengkap (Opsional)
                     </label>
                     <textarea
@@ -300,7 +300,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                       maxLength={800}
                       value={detail}
                       onChange={(e) => setDetail(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl bg-gray-50 dark:bg-[#14100f] border border-gray-200 dark:border-stone-700 text-sm text-black dark:text-white"
+                      className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-black"
                     />
                   </div>
                   {publishMsg && (
@@ -333,7 +333,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
         )}
 
         {/* Exact Alternating Update History Rows matching update.html */}
-        <section className="bg-[#fafafa] dark:bg-[#161210] relative z-10 pointer-events-auto w-full transition-colors">
+        <section className="bg-[#fafafa] relative z-10 pointer-events-auto w-full">
           {updates.map((item, idx) => {
             const isEven = idx % 2 === 1;
             const isLast = idx === updates.length - 1;
@@ -357,21 +357,21 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                     }`}
                   >
                     <p
-                      className={`text-sm text-gray-500 dark:text-stone-400 mb-4 font-medium w-full ${
+                      className={`text-sm text-gray-500 mb-4 font-medium w-full ${
                         isEven ? 'text-left md:text-right' : 'text-left'
                       }`}
                     >
                       {item.dateLabel} · {item.category}
                     </p>
                     <h3
-                      className={`text-2xl md:text-3xl font-extrabold text-black dark:text-white mb-4 leading-snug w-full ${
+                      className={`text-2xl md:text-3xl font-extrabold text-black mb-4 leading-snug w-full ${
                         isEven ? 'text-left md:text-right' : 'text-left'
                       }`}
                     >
                       {item.title}
                     </h3>
                     <p
-                      className={`text-black dark:text-stone-300 text-[15px] font-medium mb-8 w-full leading-relaxed ${
+                      className={`text-black text-[15px] font-medium mb-8 w-full leading-relaxed ${
                         isEven ? 'text-left md:text-right' : 'text-left'
                       }`}
                     >
@@ -394,11 +394,11 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                   >
                     <div className="relative w-64 h-64 md:w-80 md:h-72 mt-8 md:mt-0">
                       <div
-                        className={`absolute inset-0 bg-[#a3a3a3] dark:bg-[#4b403a] rounded-[2rem] border-[3px] border-black dark:border-stone-400 ${
+                        className={`absolute inset-0 bg-[#a3a3a3] rounded-[2rem] border-[3px] border-black ${
                           isEven ? '-translate-x-4 -translate-y-4' : 'translate-x-4 -translate-y-4'
                         }`}
                       />
-                      <div className="absolute inset-0 bg-[#c4c4c4] dark:bg-[#2a221e] rounded-[2rem] border-[3px] border-black dark:border-stone-400 overflow-hidden">
+                      <div className="absolute inset-0 bg-[#c4c4c4] rounded-[2rem] border-[3px] border-black overflow-hidden">
                         <OptimizedImage
                           webpSrc={item.imageWebp}
                           fallbackSrc={item.imageFallback}
@@ -425,7 +425,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
           onClick={() => setSelectedUpdate(null)}
         >
           <div
-            className="w-full max-w-lg rounded-[2rem] bg-white dark:bg-[#1d1715] p-8 border border-gray-100 dark:border-stone-800 shadow-2xl space-y-4"
+            className="w-full max-w-lg rounded-[2rem] bg-white p-8 border border-gray-100 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -433,7 +433,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                 <span className="inline-block bg-[#fcd28f] text-black text-[11px] font-bold px-3 py-1 rounded-md mb-2">
                   {selectedUpdate.dateLabel} · {selectedUpdate.category}
                 </span>
-                <h3 className="text-xl font-black text-black dark:text-white leading-snug">
+                <h3 className="text-xl font-black text-black leading-snug">
                   {selectedUpdate.title}
                 </h3>
               </div>
@@ -441,12 +441,12 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                 type="button"
                 onClick={() => setSelectedUpdate(null)}
                 aria-label="Tutup detail update"
-                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-stone-800 text-black dark:text-white"
+                className="p-2 rounded-full hover:bg-gray-100 text-black"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-sm text-gray-700 dark:text-stone-300 leading-relaxed">
+            <p className="text-sm text-gray-700 leading-relaxed">
               {selectedUpdate.detail}
             </p>
           </div>

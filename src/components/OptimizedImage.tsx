@@ -30,7 +30,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#fbeed9] to-[#e9d5bb] dark:from-[#261f1c] dark:to-[#1a1513] text-[#78350f] dark:text-[#f3a953] p-4 text-center ${wrapperClassName}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#fbeed9] to-[#e9d5bb] text-[#78350f] p-4 text-center ${wrapperClassName}`}
         style={aspectRatio ? { aspectRatio } : undefined}
         role="img"
         aria-label={alt}
@@ -45,7 +45,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden bg-stone-200/70 dark:bg-stone-800/70 ${wrapperClassName}`}
+      className={`relative overflow-hidden bg-stone-200/70 ${wrapperClassName}`}
       style={aspectRatio ? { aspectRatio } : undefined}
     >
       <picture className="block w-full h-full">

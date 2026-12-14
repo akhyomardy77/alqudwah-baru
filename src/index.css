@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -70,10 +69,6 @@
   z-index: -1;
 }
 
-.dark .layered-curve::before {
-  background-color: #7c5b46;
-}
-
 @media (min-width: 1024px) {
   .layered-curve {
     border-top-left-radius: 60px;
@@ -140,17 +135,9 @@
   background: #f1f1f1;
 }
 
-.dark ::-webkit-scrollbar-track {
-  background: #1a1513;
-}
-
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #44403c;
 }
 
 ::-webkit-scrollbar-thumb:hover {

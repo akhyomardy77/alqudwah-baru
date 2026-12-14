@@ -19,19 +19,19 @@ export const ProgramPage: React.FC = () => {
   return (
     <div className="relative">
       {/* Exact Sticky h-[60vh] Hero matching program.html */}
-      <header className="sticky top-0 h-[60vh] w-full bg-white dark:bg-[#120f0e] flex items-center overflow-hidden -z-0 transition-colors">
+      <header className="sticky top-0 h-[60vh] w-full bg-white flex items-center overflow-hidden -z-0">
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
-          <div className="absolute top-[5%] left-[5%] w-[450px] h-[450px] bg-brand-orange/30 dark:bg-brand-orange/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob" />
-          <div className="absolute top-[20%] left-[25%] w-[400px] h-[400px] bg-brand-tan/40 dark:bg-brand-tan/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-2000" />
-          <div className="absolute bottom-[5%] left-[10%] w-[500px] h-[500px] bg-orange-300/30 dark:bg-orange-400/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-4000" />
+          <div className="absolute top-[5%] left-[5%] w-[450px] h-[450px] bg-brand-orange/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob" />
+          <div className="absolute top-[20%] left-[25%] w-[400px] h-[400px] bg-brand-tan/40 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000" />
+          <div className="absolute bottom-[5%] left-[10%] w-[500px] h-[500px] bg-orange-300/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000" />
         </div>
 
         <div className="absolute right-0 top-0 w-[55vw] h-full overflow-hidden pointer-events-none">
-          <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[130vh] h-[130vh] bg-brand-light dark:bg-[#241b17] rounded-full translate-x-[35%] transition-colors" />
+          <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[130vh] h-[130vh] bg-brand-light rounded-full translate-x-[35%]" />
         </div>
 
         <div className="max-w-4xl mx-auto px-6 w-full flex flex-col items-center text-center relative z-10 pt-16">
-          <div className="inline-flex items-center gap-2 bg-orange-100/80 dark:bg-orange-950/60 text-brand-orange text-[10px] font-extrabold px-3 py-1 rounded-full w-max mb-4">
+          <div className="inline-flex items-center gap-2 bg-orange-100/80 text-brand-orange text-[10px] font-extrabold px-3 py-1 rounded-full w-max mb-4">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-orange" />
@@ -39,10 +39,10 @@ export const ProgramPage: React.FC = () => {
             Program Resmi
           </div>
 
-          <h1 className="text-4xl md:text-[54px] font-black text-black dark:text-white leading-[1.1] tracking-tight mb-4">
+          <h1 className="text-4xl md:text-[54px] font-black text-black leading-[1.1] tracking-tight mb-4">
             Program Unggulan <span className="text-brand-orange">Alqudwah</span>
           </h1>
-          <p className="text-black dark:text-stone-300 font-normal text-[15px] md:text-base max-w-lg leading-[1.6]">
+          <p className="text-black font-normal text-[15px] md:text-base max-w-lg leading-[1.6]">
             Pilihan kurikulum dan aktivitas pembinaan Qur&apos;ani yang terstruktur secara harian,
             mingguan, bulanan, hingga tahunan.
           </p>
@@ -93,7 +93,7 @@ export const ProgramPage: React.FC = () => {
           onClick={() => setSelectedProgram(null)}
         >
           <div
-            className="w-full max-w-lg rounded-[2rem] bg-white dark:bg-[#1d1715] overflow-hidden shadow-2xl border border-gray-100 dark:border-stone-800"
+            className="w-full max-w-lg rounded-[2rem] bg-white overflow-hidden shadow-2xl border border-gray-100"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative h-52 overflow-hidden">
@@ -113,16 +113,16 @@ export const ProgramPage: React.FC = () => {
               </button>
             </div>
             <div className="p-7 space-y-4">
-              <span className="inline-block bg-orange-100/80 dark:bg-orange-950/60 text-brand-orange text-[11px] font-extrabold px-3 py-1 rounded-full">
+              <span className="inline-block bg-orange-100/80 text-brand-orange text-[11px] font-extrabold px-3 py-1 rounded-full">
                 Program {selectedProgram.category}
               </span>
-              <h3 className="text-xl font-black text-black dark:text-white leading-snug">
+              <h3 className="text-xl font-black text-black leading-snug">
                 {selectedProgram.title}
               </h3>
-              <p className="text-sm text-gray-700 dark:text-stone-300 leading-relaxed">
+              <p className="text-sm text-gray-700 leading-relaxed">
                 {selectedProgram.summary}
               </p>
-              <div className="pt-3 border-t border-gray-100 dark:border-stone-800 flex flex-wrap gap-5 text-xs font-semibold text-gray-600 dark:text-stone-400">
+              <div className="pt-3 border-t border-gray-100 flex flex-wrap gap-5 text-xs font-semibold text-gray-600">
                 <span className="flex items-center gap-1.5">
                   <Calendar className="w-4 h-4 text-brand-orange" aria-hidden="true" />
                   {selectedProgram.schedule}
