@@ -5,16 +5,36 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+function normalizeBase(raw?: string): string {
+  const trimmed = (raw ?? '/').trim();
+  if (!trimmed || trimmed === '/') return '/';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
 export default defineConfig(() => {
+  const base = normalizeBase(process.env.VITE_BASE_PATH);
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'rewrite-public-head-links-with-base',
+        transformIndexHtml(html: string): string {
+          if (base === '/') return html;
+          return html
+            .replace('href="/apple-touch-icon.png"', `href="${base}apple-touch-icon.png"`)
+            .replace('href="/icon.svg"', `href="${base}icon.svg"`)
+            .replace('href="/optimized/logo-sm.webp"', `href="${base}optimized/logo-sm.webp"`);
+        },
+      },
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'push-sw.js'],
         manifest: {
-          id: '/',
+          id: base,
           name: 'ALQUDWAH Official — Ahlul Qurra Darullughah Waddawah',
           short_name: 'ALQUDWAH',
           description:
@@ -22,23 +42,23 @@ export default defineConfig(() => {
           theme_color: '#f3a953',
           background_color: '#fcfaf7',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: `${base}pwa-192x192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: `${base}pwa-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: `${base}pwa-maskable-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -46,7 +66,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          importScripts: ['/push-sw.js'],
+          importScripts: [`${base}push-sw.js`],
           globPatterns: ['**/*.{js,css,html,ico,png,webp,svg,woff,woff2}'],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
@@ -127,6 +147,11 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
+          }
+          const indexHtml = path.join(distDir, 'index.html');
+          const notFoundHtml = path.join(distDir, '404.html');
+          if (fs.existsSync(indexHtml)) {
+            fs.copyFileSync(indexHtml, notFoundHtml);
           }
         },
       },

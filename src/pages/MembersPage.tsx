@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { MEMBER_YEARS, getMembersForYearAndRole } from '../utils/catalog';
+import { withBase } from '../utils/paths';
 
 export const MembersPage: React.FC = () => {
   const [selectedYear, setSelectedYear] = useState<string>('2026');
@@ -88,7 +89,7 @@ export const MembersPage: React.FC = () => {
 
           <div className="justify-center items-center relative z-10 hidden md:flex">
             <img
-              src="/optimized/logo.webp"
+              src={withBase('/optimized/logo.webp')}
               alt="Logo ALQUDWAH"
               width={350}
               height={350}

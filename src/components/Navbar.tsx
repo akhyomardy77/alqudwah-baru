@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { HandHeart, Menu, X } from 'lucide-react';
+import { withBase } from '../utils/paths';
 
 export type AppRoute =
   | '/'
@@ -48,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <div className="w-8 h-8 rounded-full border border-[#f3a953] flex items-center justify-center overflow-hidden bg-white">
             <img
-              src="/optimized/logo-sm.webp"
+              src={withBase('/optimized/logo-sm.webp')}
               alt="Logo ALQUDWAH"
               width={32}
               height={32}

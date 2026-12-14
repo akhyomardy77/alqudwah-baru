@@ -13,6 +13,7 @@ import {
   type CartItem,
   type UpdateItem,
 } from './utils/catalog';
+import { stripBase, toAppHref } from './utils/paths';
 
 const loadUpdatePage = () => import('./pages/UpdatePage').then((m) => ({ default: m.UpdatePage }));
 const loadProgramPage = () => import('./pages/ProgramPage').then((m) => ({ default: m.ProgramPage }));
@@ -41,7 +42,7 @@ const PREFETCHERS: Record<AppRoute, () => Promise<unknown>> = {
 };
 
 function parseRoute(pathname: string): AppRoute {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const clean = stripBase(pathname);
   if (
     clean === '/' ||
     clean === '/update' ||
@@ -69,8 +70,9 @@ export default function App() {
   const navigate = useCallback((nextRoute: AppRoute) => {
     setRoute(nextRoute);
     if (typeof window !== 'undefined') {
-      if (window.location.pathname !== nextRoute) {
-        window.history.pushState({}, '', nextRoute);
+      const targetUrl = toAppHref(nextRoute);
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState({}, '', targetUrl);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }

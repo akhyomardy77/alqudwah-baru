@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mail } from 'lucide-react';
 import type { AppRoute } from './Navbar';
+import { withBase } from '../utils/paths';
 
 interface FooterProps {
   onNavigate: (route: AppRoute) => void;
@@ -28,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="flex items-center gap-3 mb-1">
             <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center overflow-hidden p-0.5">
               <img
-                src="/optimized/logo-sm.webp"
+                src={withBase('/optimized/logo-sm.webp')}
                 alt="Logo ALQUDWAH"
                 width={36}
                 height={36}

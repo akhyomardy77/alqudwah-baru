@@ -1,4 +1,13 @@
 /* Alqudwah Service Worker Push & Notification Handlers */
+function resolveScopedUrl(relPath) {
+  try {
+    const scope = self.registration && self.registration.scope ? self.registration.scope : '/';
+    return new URL(relPath.replace(/^\/+/, ''), scope).toString();
+  } catch {
+    return relPath;
+  }
+}
+
 self.addEventListener('push', (event) => {
   let payload = {
     title: 'ALQUDWAH Official',
@@ -25,11 +34,13 @@ self.addEventListener('push', (event) => {
     }
   }
 
+  const iconUrl = resolveScopedUrl('pwa-192x192.png');
+
   event.waitUntil(
     self.registration.showNotification(payload.title, {
       body: payload.body,
-      icon: '/pwa-192x192.png',
-      badge: '/pwa-192x192.png',
+      icon: iconUrl,
+      badge: iconUrl,
       tag: payload.tag,
       renotify: true,
       data: { url: payload.url },
@@ -54,9 +65,10 @@ self.addEventListener('notificationclick', (event) => {
         }
       }
       if (self.clients.openWindow) {
-        return self.clients.openWindow(targetUrl);
+        return self.clients.openWindow(resolveScopedUrl(targetUrl));
       }
       return undefined;
     })
   );
 });
+

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BellRing, Lock, Send, ShieldCheck, X } from 'lucide-react';
 import type { UpdateItem } from '../utils/catalog';
+import { withBase } from '../utils/paths';
 import { OptimizedImage } from '../components/OptimizedImage';
 
 interface UpdatePageProps {
@@ -148,7 +149,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
 
           <div className="justify-center items-center relative z-10 hidden md:flex">
             <img
-              src="/optimized/logo.webp"
+              src={withBase('/optimized/logo.webp')}
               alt="Logo ALQUDWAH"
               width={350}
               height={350}

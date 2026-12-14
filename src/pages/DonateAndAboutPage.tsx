@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { OFFICIAL_DONATION_ACCOUNT } from '../utils/catalog';
+import { withBase } from '../utils/paths';
 
 export const DonatePage: React.FC = () => {
   const [copiedAccount, setCopiedAccount] = useState(false);
@@ -42,7 +43,7 @@ export const DonatePage: React.FC = () => {
       <div className="bg-white/90 backdrop-blur-xl rounded-[2.5rem] p-7 sm:p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.08)] max-w-lg w-full mx-auto text-center relative z-10 border border-white">
         <div className="w-[70px] h-[70px] mx-auto rounded-full bg-brand-light flex items-center justify-center mb-5 shadow-sm overflow-hidden">
           <img
-            src="/optimized/logo-sm.webp"
+            src={withBase('/optimized/logo-sm.webp')}
             alt="Logo ALQUDWAH"
             width={56}
             height={56}

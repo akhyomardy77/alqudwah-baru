@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { UpdateItem } from '../utils/catalog';
+import { withBase } from '../utils/paths';
 
 export interface RealtimeNotificationItem {
   id: string;
@@ -97,7 +98,7 @@ export function useRealtimeNotifications(
                   .then((reg) =>
                     reg.showNotification(incoming.title, {
                       body: incoming.body,
-                      icon: '/pwa-192x192.png',
+                      icon: withBase('/pwa-192x192.png'),
                       tag: incoming.id,
                       data: { url: incoming.url },
                     })
@@ -115,7 +116,14 @@ export function useRealtimeNotifications(
         if (!disposed) {
           setSseConnected(false);
           eventSource?.close();
-          reconnectTimer = window.setTimeout(connect, 4000);
+          // Verify whether backend API exists before scheduling reconnect (prevents loops on static GitHub Pages)
+          fetch('/api/updates', { method: 'HEAD' })
+            .then((r) => {
+              if (!disposed && r.ok) {
+                reconnectTimer = window.setTimeout(connect, 4000);
+              }
+            })
+            .catch(() => {});
         }
       };
     };

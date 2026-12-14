@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, ShoppingCart, Box, Heart, MessageCircle, X, BellRing } from 'lucide-react';
 import type { AppRoute } from '../components/Navbar';
 import type { UpdateItem } from '../utils/catalog';
+import { withBase } from '../utils/paths';
 import { OptimizedImage } from '../components/OptimizedImage';
 
 interface HomePageProps {
@@ -175,7 +176,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Right Logo Graphic */}
           <div className="justify-center items-center relative z-10 hidden md:flex">
             <img
-              src="/optimized/logo.webp"
+              src={withBase('/optimized/logo.webp')}
               alt="Logo Resmi ALQUDWAH Ahlul Qurra Darullughah Wadda'wah"
               width={350}
               height={350}
@@ -311,7 +312,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="flex items-center gap-4">
                   <div className="w-[50px] h-[50px] rounded-full border border-gray-300 overflow-hidden flex items-center justify-center bg-white shadow-sm">
                     <img
-                      src="/optimized/logo-sm.webp"
+                      src={withBase('/optimized/logo-sm.webp')}
                       alt="Profil Instagram ALQUDWAH"
                       width={50}
                       height={50}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ImageOff } from 'lucide-react';
+import { withBase } from '../utils/paths';
 
 interface OptimizedImageProps {
   webpSrc: string;
@@ -41,7 +42,10 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
     );
   }
 
-  const webpSrcSet = smWebpSrc ? `${smWebpSrc} 640w, ${webpSrc} 1280w` : webpSrc;
+  const resolvedWebp = withBase(webpSrc);
+  const resolvedSmWebp = smWebpSrc ? withBase(smWebpSrc) : undefined;
+  const resolvedFallback = withBase(fallbackSrc);
+  const webpSrcSet = resolvedSmWebp ? `${resolvedSmWebp} 640w, ${resolvedWebp} 1280w` : resolvedWebp;
 
   return (
     <div
@@ -51,7 +55,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
       <picture className="block w-full h-full">
         <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
         <img
-          src={fallbackSrc}
+          src={resolvedFallback}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
