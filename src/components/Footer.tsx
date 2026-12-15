@@ -14,15 +14,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="footer-pattern bg-[#171717] text-[#9ca3af] py-16 px-6 relative z-10 overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <line x1="30%" y1="0" x2="50%" y2="100%" stroke="white" strokeWidth="2" />
-          <line x1="70%" y1="0" x2="50%" y2="100%" stroke="white" strokeWidth="2" />
-          <line x1="0" y1="40%" x2="50%" y2="100%" stroke="white" strokeWidth="2" />
-          <line x1="100%" y1="40%" x2="50%" y2="100%" stroke="white" strokeWidth="2" />
-        </svg>
-      </div>
+    <footer className="bg-[#171717] text-[#9ca3af] py-16 px-6 relative z-10 overflow-hidden">
 
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 relative z-10">
         <div className="md:col-span-5 flex flex-col gap-4">

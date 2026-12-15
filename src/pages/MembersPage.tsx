@@ -173,31 +173,86 @@ export const MembersPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {members.map((person) => (
-                <div
-                  key={person.id}
-                  className="bg-white rounded-3xl p-6 border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center text-center group"
-                >
-                  <div
-                    className="w-32 h-32 rounded-full overflow-hidden mb-5 border-4 border-orange-100 group-hover:border-brand-orange transition-colors duration-300 shadow-sm flex items-center justify-center text-3xl font-black text-white"
-                    style={{ backgroundColor: person.accentHex }}
-                    aria-hidden="true"
-                  >
-                    {person.initials}
+            {selectedYear === '2026' && selectedRole === 'pengurus' ? (
+              <div className="space-y-14">
+                {Array.from(
+                  members.reduce((acc, person) => {
+                    const list = acc.get(person.division) ?? [];
+                    list.push(person);
+                    acc.set(person.division, list);
+                    return acc;
+                  }, new Map<string, typeof members>())
+                ).map(([divisionTitle, groupMembers]) => (
+                  <div key={divisionTitle}>
+                    <div className="flex items-center justify-center gap-4 sm:gap-6 mb-10">
+                      <span
+                        aria-hidden="true"
+                        className="h-0 flex-1 max-w-[220px] border-t-[4px] border-dashed border-[#f3a953]"
+                      />
+                      <h3 className="text-xl sm:text-2xl md:text-[28px] font-black text-[#f3a953] text-center tracking-tight shrink-0">
+                        {divisionTitle}
+                      </h3>
+                      <span
+                        aria-hidden="true"
+                        className="h-0 flex-1 max-w-[220px] border-t-[4px] border-dashed border-[#f3a953]"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                      {groupMembers.map((person) => (
+                        <div
+                          key={person.id}
+                          className="bg-white rounded-3xl p-6 border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center text-center group"
+                        >
+                          <div
+                            className="w-32 h-32 rounded-full overflow-hidden mb-5 border-4 border-orange-100 group-hover:border-brand-orange transition-colors duration-300 shadow-sm flex items-center justify-center text-3xl font-black text-white"
+                            style={{ backgroundColor: person.accentHex }}
+                            aria-hidden="true"
+                          >
+                            {person.initials}
+                          </div>
+                          <h4 className="font-extrabold text-black text-lg mb-1">
+                            {person.name}
+                          </h4>
+                          <span className="inline-block bg-orange-100/80 text-brand-orange text-[11px] font-bold px-3 py-1 rounded-full mb-3">
+                            {person.role}
+                          </span>
+                          <p className="text-gray-500 text-xs font-medium leading-relaxed">
+                            {person.division}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <h3 className="font-extrabold text-black text-lg mb-1">
-                    {person.name}
-                  </h3>
-                  <span className="inline-block bg-orange-100/80 text-brand-orange text-[11px] font-bold px-3 py-1 rounded-full mb-3">
-                    {person.role}
-                  </span>
-                  <p className="text-gray-500 text-xs font-medium leading-relaxed">
-                    {person.division}
-                  </p>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {members.map((person) => (
+                  <div
+                    key={person.id}
+                    className="bg-white rounded-3xl p-6 border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center text-center group"
+                  >
+                    <div
+                      className="w-32 h-32 rounded-full overflow-hidden mb-5 border-4 border-orange-100 group-hover:border-brand-orange transition-colors duration-300 shadow-sm flex items-center justify-center text-3xl font-black text-white"
+                      style={{ backgroundColor: person.accentHex }}
+                      aria-hidden="true"
+                    >
+                      {person.initials}
+                    </div>
+                    <h3 className="font-extrabold text-black text-lg mb-1">
+                      {person.name}
+                    </h3>
+                    <span className="inline-block bg-orange-100/80 text-brand-orange text-[11px] font-bold px-3 py-1 rounded-full mb-3">
+                      {person.role}
+                    </span>
+                    <p className="text-gray-500 text-xs font-medium leading-relaxed">
+                      {person.division}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       </main>

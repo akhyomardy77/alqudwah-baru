@@ -28,6 +28,24 @@ test('getMembersForYearAndRole returns curated or deterministic fallback profile
   const generated = getMembersForYearAndRole('2024', 'anggota');
   assert.equal(generated.length, 4);
   assert.equal(generated[0].year, '2024');
+
+  const pengurus2026 = getMembersForYearAndRole('2026', 'pengurus');
+  assert.equal(pengurus2026.length, 45);
+  const divisions = Array.from(new Set(pengurus2026.map((m) => m.division)));
+  assert.deepEqual(divisions, [
+    'Pembina',
+    'BPH (Badan Pengurus Harian)',
+    'PSDM',
+    'Divisi Event Creative',
+    'Divisi Humas',
+    'Divisi Kewirausahaan',
+    'Divisi Multimedia',
+    'Divisi Peralatan',
+    'Divisi Pertamuan',
+    'Divisi Tilawah',
+  ]);
+  assert.equal(pengurus2026[0].name, 'Alwi Syirozi');
+  assert.equal(pengurus2026[pengurus2026.length - 1].name, 'Syahru Ramadhan');
 });
 
 test('cart helpers add, update quantity, remove on zero, and compute totals accurately', () => {

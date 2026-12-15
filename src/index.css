@@ -82,12 +82,6 @@
   }
 }
 
-/* Diamond mesh pattern for footer matching original AlqudwahOfficial */
-.footer-pattern {
-  background-color: #171717;
-  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z' fill='none' stroke='%232a2a2a' stroke-width='0.5'/%3E%3C/svg%3E");
-  background-size: 40px 40px;
-}
 
 /* Members infinite wheel picker & role switch */
 .year-scroll-container {

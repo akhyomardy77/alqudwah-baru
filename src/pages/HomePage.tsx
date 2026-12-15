@@ -3,7 +3,6 @@ import { BookOpen, ShoppingCart, Box, Heart, MessageCircle, X, BellRing } from '
 import type { AppRoute } from '../components/Navbar';
 import type { UpdateItem } from '../utils/catalog';
 import { withBase } from '../utils/paths';
-import { OptimizedImage } from '../components/OptimizedImage';
 
 interface HomePageProps {
   latestUpdate: UpdateItem;
@@ -15,25 +14,25 @@ interface HomePageProps {
 const INSTAGRAM_POSTS = [
   {
     id: 'ig-1',
-    webp: '/optimized/hero_alqudwah_santri_1796168651198.webp',
-    fallback: '/src/assets/images/hero_alqudwah_santri_1796168651198.jpg',
-    alt: 'Kegiatan Pembinaan Santri ALQUDWAH',
+    src: '/assets/aistudio/788081536_17982349701118633_4699108361310801684_n_9541d371.jpg',
+    alt: 'Tingkatkan Kualitas Suara, Organisasi Al-Qudwah Jalani Pembinaan Olah Suara',
+    objectClass: 'object-center',
     likes: 142,
     comments: 18,
   },
   {
     id: 'ig-2',
-    webp: '/optimized/program_tahfidz_1796168652016.webp',
-    fallback: '/src/assets/images/program_tahfidz_1796168652016.jpg',
-    alt: 'Halaqah Tahfidz Al-Qur’an ALQUDWAH',
+    src: '/assets/aistudio/Screenshot_2026-12-15_100647_cf2c882d.png',
+    alt: 'POV Alasan Santri Ngga Bisa Jauh dari Al-Quran — ALQUDWAH',
+    objectClass: 'object-[50%_14%]',
     likes: 256,
     comments: 24,
   },
   {
     id: 'ig-3',
-    webp: '/optimized/program_kajian_1796168651638.webp',
-    fallback: '/src/assets/images/program_kajian_1796168651638.jpg',
-    alt: 'Kajian Keilmuan dan Nagham ALQUDWAH',
+    src: '/assets/aistudio/Screenshot_2026-12-15_131228_34a302eb.png',
+    alt: 'Hidup Kita Tidak Akan Lurus Kecuali Dengannya — Property of Alqudwah',
+    objectClass: 'object-[50%_22%]',
     likes: 310,
     comments: 45,
   },
@@ -343,11 +342,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                     rel="noopener noreferrer"
                     className="group aspect-[4/5] rounded-3xl border-2 border-gray-200 bg-white shadow-sm overflow-hidden relative block"
                   >
-                    <OptimizedImage
-                      webpSrc={post.webp}
-                      fallbackSrc={post.fallback}
+                    <img
+                      src={withBase(post.src)}
                       alt={post.alt}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover ${post.objectClass} transition-transform duration-500 group-hover:scale-110`}
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-5 text-white">
                       <span className="flex items-center gap-1.5 font-bold">
